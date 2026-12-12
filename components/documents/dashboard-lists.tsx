@@ -23,7 +23,7 @@ function SkeletonList() {
       {[0, 1, 2].map((index) => (
         <div
           key={index}
-          className="flex h-[68px] items-center gap-3.5 rounded-xl border border-line bg-surface px-4"
+          className="flex h-17 items-center gap-3.5 rounded-xl border border-line bg-surface px-4"
         >
           <span className="size-9 shrink-0 animate-pulse rounded-lg bg-line motion-reduce:animate-none" />
           <span className="flex-1">

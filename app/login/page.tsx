@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-page px-6 py-14 sm:pb-[10vh]">
-      <div className="w-full max-w-[440px]">
+      <div className="w-full max-w-110">
         <BrandMark />
 
-        <h1 className="mt-9 text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
+        <h1 className="mt-9 text-[30px] font-semibold leading-[1.15] tracking-tight text-ink">
           Welcome to TeamDocs
         </h1>
         <p className="mt-2.5 text-[14.5px] leading-6 text-muted">

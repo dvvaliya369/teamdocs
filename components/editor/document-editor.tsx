@@ -293,7 +293,7 @@ export function DocumentEditor({ initialDocument, currentUser }: Props) {
   return (
     <div className="min-h-dvh bg-page">
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-[960px] items-center justify-between gap-4 px-6">
+        <div className="mx-auto flex h-14 w-full max-w-240 items-center justify-between gap-4 px-6">
           <Link
             href="/documents"
             className="inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page"
@@ -352,7 +352,7 @@ export function DocumentEditor({ initialDocument, currentUser }: Props) {
           maxLength={TITLE_MAX_LENGTH}
           aria-label="Document title"
           placeholder="Untitled document"
-          className="w-full bg-transparent text-[30px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink placeholder:text-[#b6b9b4] focus:outline-none"
+          className="w-full bg-transparent text-[30px] font-semibold leading-[1.2] tracking-tight text-ink placeholder:text-[#b6b9b4] focus:outline-none"
         />
 
         <div className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
@@ -362,7 +362,7 @@ export function DocumentEditor({ initialDocument, currentUser }: Props) {
         </div>
 
         <div className="mt-6 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(32,35,33,0.04)]">
-          {editor ? <EditorToolbar editor={editor} /> : <div className="h-[45px] border-b border-line bg-[#fcfbf8]" />}
+          {editor ? <EditorToolbar editor={editor} /> : <div className="h-11.25 border-b border-line bg-[#fcfbf8]" />}
 
           <div className="px-6 pb-16 pt-6 sm:px-10">
             {editor ? (

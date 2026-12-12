@@ -15,7 +15,7 @@ export default async function DocumentsPage() {
 
   return (
     <main className="min-h-dvh bg-page px-6 py-8 sm:py-10">
-      <div className="mx-auto w-full max-w-[960px]">
+      <div className="mx-auto w-full max-w-240">
         <DashboardHeader user={user} />
         <DashboardLists />
       </div>

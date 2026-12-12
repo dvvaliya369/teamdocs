@@ -249,7 +249,7 @@ export function RoleSelect({
               role="listbox"
               aria-label={ariaLabel}
               data-shown={shown}
-              className="td-menu fixed z-[60] w-[212px] rounded-xl border border-line bg-surface p-1 shadow-[0_12px_36px_rgba(32,35,33,0.16)]"
+              className="td-menu fixed z-60 w-53 rounded-xl border border-line bg-surface p-1 shadow-[0_12px_36px_rgba(32,35,33,0.16)]"
               style={{ top: 0, left: 0, visibility: "hidden" }}
             >
               {OPTIONS.map((option, index) => {
