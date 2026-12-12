@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import {
   check,
   index,
+  integer,
   pgTable,
   primaryKey,
   text,
@@ -41,6 +42,8 @@ export const documents = pgTable(
     title: text('title').notNull().default('Untitled document'),
     /** Sanitized HTML. Never store client-provided markup without sanitizing. */
     contentHtml: text('content_html').notNull().default(''),
+    /** Optimistic-concurrency counter: bumped on every successful save. */
+    version: integer('version').notNull().default(1),
     /** Set only when the document was created by importing a file. */
     sourceFilename: text('source_filename'),
     lastEditedBy: uuid('last_edited_by').references(() => users.id, {

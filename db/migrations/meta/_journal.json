@@ -8,6 +8,13 @@
       "when": 1797076818103,
       "tag": "0000_funny_metal_master",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797079549936,
+      "tag": "0001_pale_the_spike",
+      "breakpoints": true
     }
   ]
 }

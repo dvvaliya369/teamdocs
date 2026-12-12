@@ -1,5 +1,7 @@
-import { FileText } from "lucide-react";
+import { ChevronRight, FileText } from "lucide-react";
+import Link from "next/link";
 
+import { RoleChip } from "@/components/documents/role-chip";
 import { Avatar } from "@/components/ui/avatar";
 import type { DocumentSummary, SharedDocumentSummary } from "@/lib/documents";
 import { formatRelativeTime } from "@/lib/format";
@@ -12,18 +14,24 @@ function DocumentIcon() {
   );
 }
 
-function RoleChip({ role }: { role: "viewer" | "editor" }) {
-  const styles =
-    role === "editor"
-      ? "border-accent/20 bg-accent-soft text-accent"
-      : "border-line bg-[#f7f6f2] text-muted";
-
+function RowLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
   return (
-    <span
-      className={`rounded-md border px-1.5 py-0.5 text-[11px] font-medium ${styles}`}
+    <Link
+      href={href}
+      className="group flex items-center gap-3.5 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors duration-150 hover:border-line-strong hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page motion-reduce:transition-none"
     >
-      {role === "editor" ? "Editor" : "Viewer"}
-    </span>
+      {children}
+      <ChevronRight
+        className="size-4 shrink-0 text-[#b3b7b1] transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none"
+        aria-hidden="true"
+      />
+    </Link>
   );
 }
 
@@ -37,7 +45,7 @@ export function OwnedDocumentRow({ document }: { document: DocumentSummary }) {
 
   return (
     <li>
-      <div className="flex items-center gap-3.5 rounded-xl border border-line bg-surface px-4 py-3.5">
+      <RowLink href={`/documents/${document.id}`}>
         <DocumentIcon />
 
         <span className="min-w-0 flex-1">
@@ -48,7 +56,7 @@ export function OwnedDocumentRow({ document }: { document: DocumentSummary }) {
             Edited {formatRelativeTime(document.updatedAt)} · {sharingLabel}
           </span>
         </span>
-      </div>
+      </RowLink>
     </li>
   );
 }
@@ -60,7 +68,7 @@ export function SharedDocumentRow({
 }) {
   return (
     <li>
-      <div className="flex items-center gap-3.5 rounded-xl border border-line bg-surface px-4 py-3.5">
+      <RowLink href={`/documents/${document.id}`}>
         <DocumentIcon />
 
         <span className="min-w-0 flex-1">
@@ -81,7 +89,7 @@ export function SharedDocumentRow({
         </span>
 
         <RoleChip role={document.role} />
-      </div>
+      </RowLink>
     </li>
   );
 }
