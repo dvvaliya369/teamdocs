@@ -31,3 +31,19 @@ export function normalizeTitle(value: string) {
 
   return trimmed.slice(0, TITLE_MAX_LENGTH);
 }
+
+/** Only the owner can change who has access. Editors can edit content only. */
+export function canManageSharing(role: DocumentRole | null) {
+  return role === "owner";
+}
+
+export type ShareRole = "viewer" | "editor";
+
+export type Collaborator = {
+  id: string;
+  name: string;
+  email: string;
+  color: string;
+  role: DocumentRole;
+  isOwner: boolean;
+};

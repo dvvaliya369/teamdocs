@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { RoleChip } from "@/components/documents/role-chip";
+import { ShareButton } from "@/components/sharing/share-button";
 import { Avatar } from "@/components/ui/avatar";
 import { RelativeTimestamp } from "@/components/ui/relative-time";
 import type { CurrentUser } from "@/lib/auth";
@@ -298,11 +299,14 @@ export function DocumentEditor({ initialDocument, currentUser }: Props) {
             className="inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Documents
+            <span className="hidden sm:inline">Documents</span>
           </Link>
 
           <div className="flex items-center gap-3.5">
             <SaveStatus state={status} onRetry={retrySave} />
+            {initialDocument.role === "owner" ? (
+              <ShareButton documentId={initialDocument.id} />
+            ) : null}
             <Avatar
               name={currentUser.name}
               color={currentUser.color}
@@ -312,7 +316,7 @@ export function DocumentEditor({ initialDocument, currentUser }: Props) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[860px] px-6 py-8">
+      <main className="mx-auto w-full max-w-215 px-6 py-8">
         {conflict ? (
           <div
             role="alert"

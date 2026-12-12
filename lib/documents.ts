@@ -202,10 +202,17 @@ export type SaveDocumentResult =
  * Optimistic concurrency: the update only lands if the caller's version still
  * matches, so two people saving at once cannot silently overwrite each other.
  */
-export async function updateDocument(
-  input: SaveDocumentInput,
-): Promise<SaveDocumentResult> {
-  const [access] = await db
+export type DocumentAccess = {
+  ownerId: string;
+  role: DocumentRole;
+};
+
+/** The single authorization lookup reused by reading, saving and sharing. */
+export async function getDocumentAccess(
+  documentId: string,
+  userId: string,
+): Promise<DocumentAccess | null> {
+  const [row] = await db
     .select({
       ownerId: documents.ownerId,
       shareRole: documentShares.role,
@@ -215,18 +222,26 @@ export async function updateDocument(
       documentShares,
       and(
         eq(documentShares.documentId, documents.id),
-        eq(documentShares.userId, input.userId),
+        eq(documentShares.userId, userId),
       ),
     )
-    .where(eq(documents.id, input.documentId))
+    .where(eq(documents.id, documentId))
     .limit(1);
 
+  if (!row) return null;
+
+  const role = resolveRole(row.ownerId, userId, row.shareRole);
+
+  return role ? { ownerId: row.ownerId, role } : null;
+}
+
+export async function updateDocument(
+  input: SaveDocumentInput,
+): Promise<SaveDocumentResult> {
+  const access = await getDocumentAccess(input.documentId, input.userId);
+
   if (!access) return { ok: false, reason: 'not_found' };
-
-  const role = resolveRole(access.ownerId, input.userId, access.shareRole);
-
-  if (!role) return { ok: false, reason: 'not_found' };
-  if (!canEdit(role)) return { ok: false, reason: 'forbidden' };
+  if (!canEdit(access.role)) return { ok: false, reason: 'forbidden' };
 
   const contentHtml = sanitizeDocumentHtml(input.contentHtml);
   const title = normalizeTitle(input.title);

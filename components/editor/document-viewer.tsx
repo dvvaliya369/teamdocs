@@ -9,13 +9,13 @@ export function DocumentViewer({ document }: { document: DocumentDetail }) {
   return (
     <div className="min-h-dvh bg-page">
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-[960px] items-center justify-between gap-4 px-6">
+        <div className="mx-auto flex h-14 w-full max-w-240 items-center justify-between gap-4 px-6">
           <Link
             href="/documents"
             className="inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Documents
+            <span className="hidden sm:inline">Documents</span>
           </Link>
 
           <span className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2 py-1 text-[11.5px] font-medium text-muted">
@@ -25,8 +25,8 @@ export function DocumentViewer({ document }: { document: DocumentDetail }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[860px] px-6 py-8">
-        <h1 className="text-[30px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink">
+      <main className="mx-auto w-full max-w-215 px-6 py-8">
+        <h1 className="text-[30px] font-semibold leading-[1.2] tracking-tight text-ink">
           {document.title}
         </h1>
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   canEdit,
+  canManageSharing,
   DEFAULT_TITLE,
   normalizeTitle,
   resolveRole,
@@ -54,5 +55,14 @@ describe('normalizeTitle', () => {
     const long = 'a'.repeat(TITLE_MAX_LENGTH + 50);
 
     expect(normalizeTitle(long)).toHaveLength(TITLE_MAX_LENGTH);
+  });
+});
+
+describe('canManageSharing', () => {
+  it('allows only the owner to manage access', () => {
+    expect(canManageSharing('owner')).toBe(true);
+    expect(canManageSharing('editor')).toBe(false);
+    expect(canManageSharing('viewer')).toBe(false);
+    expect(canManageSharing(null)).toBe(false);
   });
 });
