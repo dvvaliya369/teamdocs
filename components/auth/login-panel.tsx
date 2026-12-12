@@ -16,7 +16,7 @@ function SkeletonRows() {
       {[0, 1, 2].map((index) => (
         <div
           key={index}
-          className="flex h-[72px] items-center gap-3.5 rounded-xl border border-line bg-surface px-4"
+          className="flex h-18 items-center gap-3.5 rounded-xl border border-line bg-surface px-4"
         >
           <span className="size-10 shrink-0 animate-pulse rounded-full bg-line motion-reduce:animate-none" />
           <span className="flex-1">
