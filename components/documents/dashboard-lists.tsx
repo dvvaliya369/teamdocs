@@ -10,6 +10,7 @@ import {
   OwnedDocumentRow,
   SharedDocumentRow,
 } from "./document-row";
+import { ImportButton } from "./import-button";
 
 type State =
   | { status: "loading" }
@@ -159,16 +160,19 @@ export function DashboardLists() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => void handleCreate()}
-          disabled={creating}
-          aria-busy={creating || undefined}
-          className="inline-flex items-center gap-1.5 rounded-[10px] bg-accent px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#2a4f4a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:opacity-70 motion-reduce:transition-none"
-        >
-          <Plus className="size-4" aria-hidden="true" />
-          {creating ? "Creating…" : "New document"}
-        </button>
+        <div className="flex items-center gap-2">
+          <ImportButton />
+          <button
+            type="button"
+            onClick={() => void handleCreate()}
+            disabled={creating}
+            aria-busy={creating || undefined}
+            className="inline-flex items-center gap-1.5 rounded-[10px] bg-accent px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#2a4f4a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:opacity-70 motion-reduce:transition-none"
+          >
+            <Plus className="size-4" aria-hidden="true" />
+            {creating ? "Creating…" : "New document"}
+          </button>
+        </div>
       </div>
 
       <div aria-live="polite">

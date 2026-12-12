@@ -280,3 +280,25 @@ export async function updateDocument(
     },
   };
 }
+
+export async function createImportedDocument(
+  userId: string,
+  input: {
+    title: string;
+    contentHtml: string;
+    sourceFilename: string;
+  },
+): Promise<{ id: string; title: string }> {
+  const [row] = await db
+    .insert(documents)
+    .values({
+      ownerId: userId,
+      title: input.title,
+      contentHtml: input.contentHtml,
+      sourceFilename: input.sourceFilename,
+      lastEditedBy: userId,
+    })
+    .returning({ id: documents.id, title: documents.title });
+
+  return row;
+}

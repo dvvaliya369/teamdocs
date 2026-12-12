@@ -61,7 +61,7 @@ export function sanitizeDocumentHtml(
     throw new ContentTooLargeError();
   }
 
-  const clean = sanitizeHtml(html, OPTIONS);
+  const clean = sanitizeHtml(html, OPTIONS).trim();
 
-  return clean.trim() ? clean : '<p></p>';
+  return clean.length > 0 ? clean : '<p></p>';
 }
